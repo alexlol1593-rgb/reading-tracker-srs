@@ -1,0 +1,60 @@
+@startuml
+!pragma layout smetana
+title Use Case — Трекер чтения
+left to right direction
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam ArrowColor #475569
+skinparam actorBorderColor #334155
+skinparam actorBackgroundColor #FFFFFF
+skinparam usecaseBorderColor #2563EB
+skinparam usecaseBackgroundColor #EFF6FF
+skinparam rectangleBorderColor #64748B
+
+actor "Пользователь" as User
+
+rectangle "Трекер чтения" {
+  usecase "Добавить книгу" as AddBook
+  usecase "Удалить книгу" as DeleteBook
+  usecase "Изменить статус\nчтения" as ChangeStatus
+  usecase "Обновить прогресс\nчтения" as UpdateProgress
+  usecase "Добавить или изменить\nрецензию и оценку" as SaveReview
+  usecase "Удалить рецензию" as DeleteReview
+  usecase "Просмотреть список\nкниг" as ViewBooks
+  usecase "Найти книгу по названию\nили автору" as SearchBooks
+  usecase "Отфильтровать книги\nпо статусу" as FilterBooks
+  usecase "Отсортировать список" as SortBooks
+  usecase "Проверить введённые\nданные" as ValidateData
+  usecase "Сохранить изменения\nв localStorage" as SaveChanges
+  usecase "Рассчитать процент\nпрочитанного" as CalculateProgress
+
+  AddBook .> ValidateData : <<include>>
+  UpdateProgress .> ValidateData : <<include>>
+  UpdateProgress .> CalculateProgress : <<include>>
+
+  AddBook .> SaveChanges : <<include>>
+  DeleteBook .> SaveChanges : <<include>>
+  ChangeStatus .> SaveChanges : <<include>>
+  UpdateProgress .> SaveChanges : <<include>>
+  SaveReview .> SaveChanges : <<include>>
+  DeleteReview .> SaveChanges : <<include>>
+
+  ViewBooks <.. SearchBooks : <<extend>>
+  ViewBooks <.. FilterBooks : <<extend>>
+  ViewBooks <.. SortBooks : <<extend>>
+}
+
+User -- AddBook
+User -- DeleteBook
+User -- ChangeStatus
+User -- UpdateProgress
+User -- SaveReview
+User -- DeleteReview
+User -- ViewBooks
+
+note right of UpdateProgress
+  Поле текущей страницы доступно
+  для книги в статусе «Читаю»
+end note
+@enduml
