@@ -1,0 +1,45 @@
+@startuml
+title Сохранение рецензии и оценки
+autonumber
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequence {
+  ArrowColor #334155
+  LifeLineBorderColor #64748B
+  ParticipantBorderColor #2563EB
+  ParticipantBackgroundColor #EFF6FF
+  ActorBorderColor #334155
+  ActorBackgroundColor #FFFFFF
+}
+
+actor "Пользователь" as User
+participant "Интерфейс\n(index.html)" as UI
+participant "Логика приложения\n(script.js)" as App
+database "Локальное хранилище\n(localStorage)" as Storage
+
+User -> UI: Открывает карточку книги,\nвводит рецензию, выбирает оценку 1–5\nи нажимает «Сохранить рецензию»
+activate UI
+UI -> App: saveReview(id)
+activate App
+App -> App: Найти книгу по id
+
+alt Книга не найдена
+  App --> UI: Завершить выполнение без изменений
+  UI --> User: Состояние рецензии остаётся прежним
+else Книга найдена
+  App -> UI: Прочитать значения полей\nreview-{id} и rating-{id}
+  UI --> App: reviewText, ratingValue
+  App -> App: Очистить текст (trim);\nсохранить оценку как число или null
+  App -> App: book.review = reviewText\nbook.rating = rating
+  App -> Storage: setItem(STORAGE_KEY,\nJSON.stringify(books))
+  activate Storage
+  Storage --> App: Данные сохранены
+  deactivate Storage
+  App -> UI: renderBooks()\nshowMessage("Рецензия сохранена", "success")
+  UI --> User: Показать сохранённую рецензию,\nоценку и сообщение об успехе
+end
+
+deactivate App
+deactivate UI
+@enduml

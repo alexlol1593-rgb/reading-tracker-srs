@@ -1,0 +1,42 @@
+@startuml
+title Поиск, фильтрация и сортировка книг
+autonumber
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequence {
+  ArrowColor #334155
+  LifeLineBorderColor #64748B
+  ParticipantBorderColor #2563EB
+  ParticipantBackgroundColor #EFF6FF
+  ActorBorderColor #334155
+  ActorBackgroundColor #FFFFFF
+}
+
+actor "Пользователь" as User
+participant "Интерфейс\n(index.html)" as UI
+participant "Логика приложения\n(script.js)" as App
+
+User -> UI: Вводит поисковый запрос либо меняет\nфильтр статуса или вариант сортировки
+activate UI
+UI -> App: renderBooks()\n(событие input или change)
+activate App
+App -> App: getVisibleBooks()
+App -> App: Прочитать query, filter и sort
+App -> App: Отобрать книги:\nназвание или автор содержит query\n(без учёта регистра),\nстатус совпадает с filter
+App -> App: Отсортировать результат:\nпо названию, автору или убыванию прогресса
+
+alt Исходный массив books пуст
+  App -> UI: Показать «Список пуст.\nДобавьте первую книгу!»
+  UI --> User: Отобразить подсказку\nдля пустого списка
+else Ни одна книга не соответствует условиям
+  App -> UI: Показать «Ничего не найдено.\nИзмените запрос или фильтр.»
+  UI --> User: Отобразить сообщение\nоб отсутствии результатов
+else Есть подходящие книги
+  App -> UI: Сформировать карточки\nв массиве visibleBooks и обновить bookList
+  UI --> User: Показать найденные книги\nв выбранном порядке
+end
+
+deactivate App
+deactivate UI
+@enduml

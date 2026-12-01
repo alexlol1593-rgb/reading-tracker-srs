@@ -71,3 +71,17 @@
 - [Процесс нормализации](database/normalization.md)
 - [Wiki: normalization](https://github.com/alexlol1593-rgb/reading-tracker-srs/wiki/normalization)
 <!-- LAB4-DB:END -->
+
+<!-- LAB5-BEHAVIOR:START -->
+## Моделирование поведения (лабораторная работа №5)
+
+Созданы Use Case диаграмма и четыре диаграммы последовательности для ключевых сценариев приложения.
+
+- [Документация и описание сценариев](docs/behavior/README.md)
+- [Use Case диаграмма (PNG)](docs/use_case/use_case_diagram.png) / [SVG](docs/use_case/use_case_diagram.svg) / [PlantUML](docs/use_case/use_case_diagram.puml)
+- [Добавление книги](docs/behavior/sequence/add_book_sequence.png)
+- [Обновление прогресса чтения](docs/behavior/sequence/update_progress_sequence.png)
+- [Сохранение рецензии и оценки](docs/behavior/sequence/save_review_sequence.png)
+- [Поиск, фильтрация и сортировка](docs/behavior/sequence/search_filter_sort_sequence.png)
+- [Wiki: моделирование поведения](https://github.com/alexlol1593-rgb/reading-tracker-srs/wiki/behavior-modeling)
+<!-- LAB5-BEHAVIOR:END -->

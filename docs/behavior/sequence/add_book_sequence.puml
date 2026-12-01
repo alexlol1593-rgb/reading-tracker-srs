@@ -1,0 +1,44 @@
+@startuml
+title Добавление книги
+autonumber
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequence {
+  ArrowColor #334155
+  LifeLineBorderColor #64748B
+  ParticipantBorderColor #2563EB
+  ParticipantBackgroundColor #EFF6FF
+  ActorBorderColor #334155
+  ActorBackgroundColor #FFFFFF
+}
+
+actor "Пользователь" as User
+participant "Интерфейс\n(index.html)" as UI
+participant "Логика приложения\n(script.js)" as App
+database "Локальное хранилище\n(localStorage)" as Storage
+
+User -> UI: Заполняет название, автора\nи количество страниц; отправляет форму
+activate UI
+UI -> App: addBook(title, author, totalPages)
+activate App
+App -> App: Очистить строки (trim)\nи проверить данные
+
+alt Название или автор пусты либо количество страниц некорректно
+  App -> UI: showMessage(текст ошибки, "error")
+  UI --> User: Показать ошибку;\nформа и список не изменяются
+else Данные корректны
+  App -> App: Создать объект книги:\nid, title, author, totalPages,\nstatus = "Запланировано",\ncurrentPage = 0, review = "", rating = null
+  App -> App: Добавить книгу в массив books
+  App -> Storage: setItem(STORAGE_KEY,\nJSON.stringify(books))
+  activate Storage
+  Storage --> App: Данные сохранены
+  deactivate Storage
+  App -> UI: renderBooks()\nshowMessage("Книга добавлена", "success")
+  UI -> UI: Очистить форму после успешного добавления
+  UI --> User: Показать новую книгу\nи сообщение об успехе
+end
+
+deactivate App
+deactivate UI
+@enduml
