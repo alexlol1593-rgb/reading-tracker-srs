@@ -85,3 +85,18 @@
 - [Поиск, фильтрация и сортировка](docs/behavior/sequence/search_filter_sort_sequence.png)
 - [Wiki: моделирование поведения](https://github.com/alexlol1593-rgb/reading-tracker-srs/wiki/behavior-modeling)
 <!-- LAB5-BEHAVIOR:END -->
+
+<!-- LAB6-API-TESTING:START -->
+## Тестирование API (лабораторная работа №6)
+
+Подготовлена Postman-коллекция для REST API «Трекера чтения»: 20 запросов, 32 Examples и автоматические JavaScript-тесты. Локальный Newman-прогон: **84 assertions, 0 ошибок**. Коллекция развёрнута как реальный **Postman Cloud Mock Server** и проверена Newman напрямую через облако: **20 запросов, 84 assertions, 0 ошибок**.
+
+- Postman Cloud Mock: `https://76844f33-1574-474f-ab4e-7e55fdafd0f1.mock.pstmn.io`
+- [Документация API и инструкции](docs/api/README.md)
+- [Postman Collection v2.1](postman/Reading_Tracker_API.postman_collection.json)
+- [Environment для Postman Cloud Mock](postman/Reading_Tracker_Postman_Mock.postman_environment.json)
+- [Environment для локального mock](postman/Reading_Tracker_Local.postman_environment.json)
+- [Локальный mock server](api/mock-server.js)
+- Запуск автоматической проверки: `npm ci && npm run test:api`
+- [Wiki: тестирование API](https://github.com/alexlol1593-rgb/reading-tracker-srs/wiki/api-testing)
+<!-- LAB6-API-TESTING:END -->
