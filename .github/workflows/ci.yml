@@ -32,6 +32,21 @@ jobs:
       run: |
         node --check script.js && echo "script.js syntax OK"
 
+    - name: Mock server syntax check
+      run: node --check api/mock-server.js && node --check api/run-tests.js
+
+    - name: Setup Node.js for API tests
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: npm
+
+    - name: Install API test dependencies
+      run: npm ci
+
+    - name: Run Postman collection with Newman
+      run: npm run test:api
+
     - name: Basic syntax check
       run: |
-        echo "All basic validations passed!"
+        echo "All basic validations and API tests passed!"
