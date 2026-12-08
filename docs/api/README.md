@@ -14,6 +14,13 @@ https://76844f33-1574-474f-ab4e-7e55fdafd0f1.mock.pstmn.io
 
 Mock Server создан в Postman Cloud из коллекции **Reading Tracker API** (публичный, без `x-api-key`). Base URL хранится в переменной `base_url` окружения **Reading Tracker Postman Mock**.
 
+**Скриншоты проверки:**
+
+- Ответ Cloud Mock на `GET /books`:
+  ![Cloud Mock GET /books](screenshots/cloud-mock-books-response.png)
+- Прогон полной коллекции через Newman напрямую на Cloud Mock (20 запросов, 84 assertions, 0 ошибок):
+  ![Newman run against Cloud Mock](screenshots/newman-cloud-mock-run.png)
+
 Для локальной проверки используется `http://127.0.0.1:3000`.
 
 ## 2. Артефакты
